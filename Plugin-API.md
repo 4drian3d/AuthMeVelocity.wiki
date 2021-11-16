@@ -31,7 +31,7 @@ public void onPlayerPreSend(PreSendOnLoginEvent event){
 }
 ```
 
-## Avaliable Methods
+## Available Methods
 
 ```JAVA
 // Random Player
