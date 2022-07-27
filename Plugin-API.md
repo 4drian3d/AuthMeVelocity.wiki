@@ -74,7 +74,7 @@ public void onPreSend(PreSendLoginEvent event){
 }
 ```
 
-## Available Methods
+## Available Methods (Velocity)
 
 ```JAVA
 // Random Player
@@ -83,8 +83,10 @@ Player player = event.getPlayer();
 // Example predicate 
 Predicate<Player> predicatePlayer = (player) -> player.getUsername().equals("4drian3d");
 
-PluginManager pluginManager;
+// Velocity plugin manager https://jd.papermc.io/velocity/3.0.0/com/velocitypowered/api/plugin/PluginManager.html
+PluginManager pluginManager = proxy.getPluginManager();
 
+// AuthmeVelocity API instance
 AuthmeVelocityAPI api = pluginManager.getPlugin("authmevelocity")
     .flatMap(Optional::get)
     .map(AuthMeVelocityPlugin::getAPI)
