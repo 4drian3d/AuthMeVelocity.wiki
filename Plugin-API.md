@@ -1,6 +1,16 @@
 ## Available events
+### Velocity API
 
-### ProxyLoginEvent (Velocity)
+#### ProxyRegisterEvent
+
+```JAVA
+@Subscribe
+public void onRegister(ProxyRegisterEvent event){
+  Player player = event.player();
+}
+```
+
+#### ProxyLoginEvent
 Event executed when a player logs in correctly.
 
 ```JAVA
@@ -8,14 +18,10 @@ Event executed when a player logs in correctly.
 public void onLoginInProxy(ProxyLoginEvent event){
   Player player = event.player();
   RegisteredServer server = event.server();
-  
-  if(player.getUsername().equals("Pablo") || server.equals(otherServer)){
-    doSomething(player, server);
-  }
 }
 ```
 
-### PreSendOnLoginEvent (Velocity)
+#### PreSendOnLoginEvent (Cancellable)
 Event executed just before sending a player to another server after logging in. You can cancel this event.
 
 ```JAVA
@@ -24,10 +30,47 @@ public void onPlayerPreSend(PreSendOnLoginEvent event){
   RegisteredServer actualServer = event.getActualServer();
   RegisteredServer toSendServer = event.getSendServer();
   Player player = event.getPlayer();
+  event.setResult(GenericResult.allowed());
+}
+```
 
-  if(doSomethingWithThePlayer(player, actualServer, toSendServer)){
-    event.setResult(GenericResult.DENIED);
-  }
+#### ProxyLogoutEvent
+
+```JAVA
+@Subscribe
+public void onPlayerLogout(ProxyLogoutEvent event){
+  Player player = event.getPlayer();
+}
+```
+
+#### ProxyUnregisterEvent
+
+```JAVA
+@Subscribe
+public void onPlayerUnregister(ProxyUnregisterEvent event){
+  Player player = event.getPlayer();
+}
+```
+
+#### ProxyForcedUnregisterEvent
+
+```JAVA
+@Subscribe
+public void onForcedUnregister(ProxyForcedUnregisterEvent event){
+  Player player = event.getPlayer();
+}
+```
+
+### Paper API
+
+#### PreSendLoginEvent (Cancellable)
+
+```JAVA
+@EventHandler
+public void onPreSend(PreSendLoginEvent event){
+  Player player = event.getPlayer();
+  boolean cancelled = event.isCancelled();
+  event.setCancelled(true);
 }
 ```
 
