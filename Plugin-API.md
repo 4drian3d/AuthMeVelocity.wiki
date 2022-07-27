@@ -1,6 +1,6 @@
 ## Available events
 
-### ProxyLoginEvent
+### ProxyLoginEvent (Velocity)
 Event executed when a player logs in correctly.
 
 ```JAVA
@@ -15,7 +15,7 @@ public void onLoginInProxy(ProxyLoginEvent event){
 }
 ```
 
-### PreSendOnLoginEvent
+### PreSendOnLoginEvent (Velocity)
 Event executed just before sending a player to another server after logging in. You can cancel this event.
 
 ```JAVA
@@ -38,19 +38,33 @@ public void onPlayerPreSend(PreSendOnLoginEvent event){
 Player player = event.getPlayer();
 
 // Example predicate 
-Predicate<Player> predicatePlayer = player -> playerIsInServerX(player);
+Predicate<Player> predicatePlayer = (player) -> player.getUsername().equals("4drian3d");
+
+PluginManager pluginManager;
+
+AuthmeVelocityAPI api = pluginManager.getPlugin("authmevelocity")
+    .flatMap(Optional::get)
+    .map(AuthMeVelocityPlugin::getAPI)
+    // You need to check if the AuthmeVelocity instance is available, here we use a direct method to make the explanation simpler
+    .get();
 
 // Check if the player is logged
-boolean isPlayerLogged = AuthmeVelocityAPI.isLogged(player);
+boolean isPlayerLogged = api.isLogged(player);
+
+// Check if the player was not logged
+boolean isPlayerNotLogger = api.isNotLogged(player);
 
 // Adds a player to logged players
 // May return false if is already logged
-boolean succesfullyAdded = AuthmeVelocityAPI.addPlayer(player);
+boolean succesfullyAdded = api.addPlayer(player);
 
 // Removes a player from logged players
 // May return false if is not present
-boolean succesfullyRemoved = AuthmeVelocityAPI.removePlayer(player);
+boolean succesfullyRemoved = api.removePlayer(player);
 
 // Removes a player based on a condition
-AuthmeVelocityAPI.removePlayerIf(predicatePlayer);
+api.removePlayerIf(predicatePlayer);
+
+// Check if the player is in auth server
+boolean isInAuthServer = api.isInAuthServer(player)
 ```
