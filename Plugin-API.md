@@ -27,10 +27,12 @@ Event executed just before sending a player to another server after logging in. 
 ```JAVA
 @Subscribe
 public void onPlayerPreSend(PreSendOnLoginEvent event){
-  RegisteredServer actualServer = event.getActualServer();
-  RegisteredServer toSendServer = event.getSendServer();
-  Player player = event.getPlayer();
-  event.setResult(GenericResult.allowed());
+  RegisteredServer actualServer = event.actualServer();
+  // Actual calculed server
+  RegisteredServer toSendServer = event.getResult().getServer();
+  Player player = event.player();
+  // You can set the server to send
+  event.setResult(ServerResult.allowed(customServer));
 }
 ```
 
@@ -48,7 +50,7 @@ public void onPlayerLogout(ProxyLogoutEvent event){
 ```JAVA
 @Subscribe
 public void onPlayerUnregister(ProxyUnregisterEvent event){
-  Player player = event.getPlayer();
+  Player player = event.player();
 }
 ```
 
@@ -57,7 +59,7 @@ public void onPlayerUnregister(ProxyUnregisterEvent event){
 ```JAVA
 @Subscribe
 public void onForcedUnregister(ProxyForcedUnregisterEvent event){
-  Player player = event.getPlayer();
+  Player player = event.player();
 }
 ```
 
@@ -87,10 +89,9 @@ Predicate<Player> predicatePlayer = (player) -> player.getUsername().equals("4dr
 PluginManager pluginManager = proxy.getPluginManager();
 
 // AuthmeVelocity API instance
-AuthmeVelocityAPI api = pluginManager.getPlugin("authmevelocity")
+AuthMeVelocityAPI api = pluginManager.getPlugin("authmevelocity")
     .flatMap(Optional::get)
-    .map(AuthMeVelocityPlugin::getAPI)
-    // You need to check if the AuthmeVelocity instance is available, here we use a direct method to make the explanation simpler
+    // You need to check if the AuthMeVelocity instance is available, here we use a direct method to make the explanation simpler
     .get();
 
 // Check if the player is logged
