@@ -1,7 +1,28 @@
+# Using the API
+
+### Gradle
+```KOTLIN
+repositories {
+  maven("https://jitpack.io")
+}
+
+dependencies {
+  // API Velocity
+  compileOnly("com.github.4drian3d.AuthMeVelocity:api-velocity:3.0.6")
+  
+  // API Paper
+  compileOnly("com.github.4drian3d.AuthMeVelocity:api-paper:3.0.6")
+}
+```
+
 ## Available events
 ### Velocity API
 
+[**Javadocs**](https://javadoc.jitpack.io/com/github/4drian3d/AuthMeVelocity/api-velocity/latest/javadoc/)
+
 #### ProxyRegisterEvent
+
+Event executed in case the player has register itself
 
 ```JAVA
 @Subscribe
@@ -37,6 +58,7 @@ public void onPlayerPreSend(PreSendOnLoginEvent event){
 ```
 
 #### ProxyLogoutEvent
+Event executed in case the player has logout from the network
 
 ```JAVA
 @Subscribe
@@ -46,6 +68,7 @@ public void onPlayerLogout(ProxyLogoutEvent event){
 ```
 
 #### ProxyUnregisterEvent
+Event executed in case the player has unregistered itself
 
 ```JAVA
 @Subscribe
@@ -55,6 +78,7 @@ public void onPlayerUnregister(ProxyUnregisterEvent event){
 ```
 
 #### ProxyForcedUnregisterEvent
+Event executed in case a player is forced unregister by a server operator
 
 ```JAVA
 @Subscribe
@@ -65,6 +89,8 @@ public void onForcedUnregister(ProxyForcedUnregisterEvent event){
 
 ### Paper API
 
+**[**Javadocs**](https://javadoc.jitpack.io/com/github/4drian3d/AuthMeVelocity/api-paper/latest/javadoc/)**
+
 #### PreSendLoginEvent (Cancellable)
 
 ```JAVA
@@ -73,6 +99,17 @@ public void onPreSend(PreSendLoginEvent event){
   Player player = event.getPlayer();
   boolean cancelled = event.isCancelled();
   event.setCancelled(true);
+}
+```
+
+#### LoginByProxyEvent
+
+Event to be executed in case a player who has already logged into a previously configured server enters the server.
+
+```JAVA
+@EventHandler
+public void onPreSend(LoginByProxyEvent event){
+  Player player = event.getPlayer();
 }
 ```
 
