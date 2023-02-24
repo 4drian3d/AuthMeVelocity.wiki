@@ -3,15 +3,18 @@
 ### Gradle
 ```KOTLIN
 repositories {
-  maven("https://jitpack.io")
+  // For releases
+  mavenCentral()
+  // For snapshots
+  maven("https://s01.oss.sonatype.org/content/repositories/snapshots/")
 }
 
 dependencies {
   // API Velocity
-  compileOnly("com.github.4drian3d.AuthMeVelocity:api-velocity:3.0.6")
+  compileOnly("com.github.4drian3d:authmevelocity-api-velocity:4.0.0-SNAPSHOT")
   
   // API Paper
-  compileOnly("com.github.4drian3d.AuthMeVelocity:api-paper:3.0.6")
+  compileOnly("com.github.4drian3d:authMevelocity-api-paper:4.0.0-SNAPSHOT")
 }
 ```
 
