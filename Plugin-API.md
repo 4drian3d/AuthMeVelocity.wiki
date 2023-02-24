@@ -21,7 +21,7 @@ dependencies {
 ## Available events
 ### Velocity API
 
-[**Javadocs**](https://javadoc.jitpack.io/com/github/4drian3d/AuthMeVelocity/api-velocity/latest/javadoc/)
+[**Javadocs**](https://s01.oss.sonatype.org/service/local/repositories/snapshots/archive/io/github/4drian3d/authmevelocity-api-velocity/4.0.0-SNAPSHOT/authmevelocity-api-velocity-4.0.0-20230224.155043-1-javadoc.jar/!/io.github._4drian3d.authmevelocity.api.velocity/module-summary.html)
 
 #### ProxyRegisterEvent
 
@@ -92,7 +92,7 @@ public void onForcedUnregister(ProxyForcedUnregisterEvent event){
 
 ### Paper API
 
-**[**Javadocs**](https://javadoc.jitpack.io/com/github/4drian3d/AuthMeVelocity/api-paper/latest/javadoc/)**
+**[**Javadocs**](https://s01.oss.sonatype.org/service/local/repositories/snapshots/archive/io/github/4drian3d/authmevelocity-api-paper/4.0.0-SNAPSHOT/authmevelocity-api-paper-4.0.0-20230224.155043-1-javadoc.jar/!/index.html)**
 
 #### PreSendLoginEvent (Cancellable)
 
