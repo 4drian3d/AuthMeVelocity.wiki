@@ -11,17 +11,17 @@ repositories {
 
 dependencies {
   // API Velocity
-  compileOnly("com.github.4drian3d:authmevelocity-api-velocity:4.0.0-SNAPSHOT")
+  compileOnly("com.github.4drian3d:authmevelocity-api-velocity:4.0.0")
   
   // API Paper
-  compileOnly("com.github.4drian3d:authMevelocity-api-paper:4.0.0-SNAPSHOT")
+  compileOnly("com.github.4drian3d:authMevelocity-api-paper:4.0.0")
 }
 ```
 
 ## Available events
 ### Velocity API
 
-[**Javadocs**](https://s01.oss.sonatype.org/service/local/repositories/snapshots/archive/io/github/4drian3d/authmevelocity-api-velocity/4.0.0-SNAPSHOT/authmevelocity-api-velocity-4.0.0-20230224.155043-1-javadoc.jar/!/io.github._4drian3d.authmevelocity.api.velocity/module-summary.html)
+[**Javadocs**](https://javadoc.io/doc/io.github.4drian3d/authmevelocity-api-velocity)
 
 #### ProxyRegisterEvent
 
@@ -92,7 +92,7 @@ public void onForcedUnregister(ProxyForcedUnregisterEvent event){
 
 ### Paper API
 
-**[**Javadocs**](https://s01.oss.sonatype.org/service/local/repositories/snapshots/archive/io/github/4drian3d/authmevelocity-api-paper/4.0.0-SNAPSHOT/authmevelocity-api-paper-4.0.0-20230224.155043-1-javadoc.jar/!/index.html)**
+**[**Javadocs**](https://javadoc.io/doc/io.github.4drian3d/authmevelocity-api-paper)**
 
 #### PreSendLoginEvent (Cancellable)
 
