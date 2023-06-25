@@ -11,10 +11,10 @@ repositories {
 
 dependencies {
   // API Velocity
-  compileOnly("io.github.4drian3d:authmevelocity-api-velocity:4.0.0")
+  compileOnly("io.github.4drian3d:authmevelocity-api-velocity:4.0.2")
   
   // API Paper
-  compileOnly("io.github.4drian3d:authMevelocity-api-paper:4.0.0")
+  compileOnly("io.github.4drian3d:authMevelocity-api-paper:4.0.2")
 }
 ```
 
